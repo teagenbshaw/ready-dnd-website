@@ -1,0 +1,7 @@
+"use client";
+import { Check, Circle, RotateCcw } from "lucide-react";
+import { ActivityStrip } from "@/components/ready/activity-strip";
+import { Button } from "@/components/ui/button";
+import { useReady } from "@/components/ready/ready-provider";
+import { initialActivity } from "@/lib/mock-data";
+export function ActivityPage() { const { resetDemo } = useReady(); const total = initialActivity.reduce((sum, day) => sum + day.completed, 0); return <div className="mx-auto max-w-3xl py-10 sm:py-14"><h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Seven gentle days.</h1><p className="mt-4 max-w-xl text-lg text-muted-foreground">A small record of showing up—not a score to protect.</p><div className="mt-12 grid gap-6 border-y py-8 sm:grid-cols-2"><div><p className="text-sm text-muted-foreground">Tasks completed</p><p className="mt-2 text-5xl font-medium">{total}</p></div><div><p className="text-sm text-muted-foreground">Days with a beginning</p><p className="mt-2 text-5xl font-medium">5</p></div></div><ActivityStrip days={initialActivity} /><div className="mt-10 flex flex-col gap-3 rounded-lg border bg-card p-5"><p className="flex items-center gap-3"><Check className="text-primary" /> A filled circle means the plan was completed.</p><p className="flex items-center gap-3"><Circle className="text-primary" /> An open mark means you began or closed intentionally.</p></div><Button variant="ghost" className="mt-8" onClick={resetDemo}><RotateCcw data-icon="inline-start" />Reset demo data</Button></div>; }
